@@ -1,0 +1,58 @@
+---
+title: "Blur Transformation for Glide Image Loading"
+sidebarTitle: "Glide"
+description: "Apply Gaussian blur effects to images loaded with Glide using QmBlurView's BlurTransformation. Supports custom blur radius and rounded corners."
+---
+
+QmBlurView's `transform` module integrates directly with Glide to apply real-time Gaussian blur effects to images as they are loaded. By passing a `BlurTransformation` instance into Glide's `RequestOptions`, you can blur any image — remote or local — with full control over blur radius and rounded corners, without any additional post-processing step.
+
+<Warning>
+  Both the QmBlurView transform module and the Glide library must be present in your dependencies before using `BlurTransformation`.
+
+  ```groovy
+  dependencies {
+      // QmBlurView Transform dependency
+      implementation 'com.qmdeve.blurview:transform:1.2.0'
+
+      // Glide dependency
+      implementation 'com.github.bumptech.glide:glide:5.0.7'
+  }
+  ```
+</Warning>
+
+## Import
+
+Add the following import statements to your Java class:
+
+```java
+// Glide main class
+import com.bumptech.glide.Glide;
+
+// QmBlurView blur transformation class
+import com.qmdeve.blurview.transform.glide.BlurTransformation;
+```
+
+## Usage Example
+
+Pass a `BlurTransformation` instance via `RequestOptions.transform()` when loading an image with Glide:
+
+```java
+Glide.with(this)
+    .load(R.drawable.image)
+    .apply(new RequestOptions().transform(
+           new BlurTransformation(24f, 50)
+       ))
+    .into(imageView);
+```
+
+## Constructor Reference
+
+| Constructor | Description |
+|---|---|
+| `BlurTransformation()` | Default blur radius 25f, no rounded corners |
+| `BlurTransformation(float blurRadius)` | Custom blur radius, no rounded corners |
+| `BlurTransformation(float blurRadius, float roundedCorners)` | Custom blur radius and rounded corners |
+
+<Tip>
+  You can chain `BlurTransformation` with other Glide transforms (e.g., `CenterCrop`) by listing them in order inside `RequestOptions().transform(..., ...)`.
+</Tip>

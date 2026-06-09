@@ -1,0 +1,94 @@
+---
+title: "BlurButtonView: Frosted-Glass Button Component"
+sidebarTitle: "BlurButtonView"
+description: "BlurButtonView is an Android button with a real-time blur background. Supports icon, text, corner radius, and tint customization via XML or Kotlin/Java API."
+---
+
+`BlurButtonView` is an Android button component that renders a live Gaussian blur behind its surface, producing a frosted-glass visual effect. It extends the standard button interaction model with blur radius, overlay color, rounded corners, and full icon customization — letting you create glassy call-to-action buttons that feel native to modern Android design.
+
+## Usage
+
+<CodeGroup>
+
+```xml XML Layout
+<com.qmdeve.blurview.widget.BlurButtonView
+    android:id="@+id/button"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Button Test"
+    app:buttonCornerRadius="12dp"
+    app:buttonIconPadding="8dp"
+    app:buttonIconSize="24dp"
+    app:buttonTextBold="true"
+    aap:blurRadius="12dp"
+    app:overlayColor="#80FFFFFF"
+    android:icon="?android:attr/actionModeWebSearchDrawable"
+    app:buttonIconTint="@color/black"/>
+```
+
+```java Java
+// Create BlurButtonView instance
+BlurButtonView button = new BlurButtonView(context);
+
+// Set layout parameters
+FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
+    FrameLayout.LayoutParams.WRAP_CONTENT,
+    FrameLayout.LayoutParams.WRAP_CONTENT
+);
+button.setLayoutParams(params);
+
+// Set attributes
+button.setText("Button Text");
+
+// Add BlurButtonView to parent layout
+parentLayout.addView(button);
+```
+
+```kotlin Kotlin
+// Create BlurButtonView instance
+val button = BlurButtonView(context)
+
+// Set layout parameters
+val params = FrameLayout.LayoutParams(
+    FrameLayout.LayoutParams.WRAP_CONTENT,
+    FrameLayout.LayoutParams.WRAP_CONTENT
+)
+button.layoutParams = params
+
+// Set attributes
+button.text = "Button Text"
+
+// Add BlurButtonView to parent layout
+parentLayout.addView(button)
+```
+
+</CodeGroup>
+
+## Attributes
+
+| Attribute | Type | Description |
+|---|---|---|
+| `app:buttonCornerRadius` | `dimension` | Corner radius of the button surface |
+| `app:buttonIconPadding` | `dimension` | Padding between the icon and the button text |
+| `app:buttonIconSize` | `dimension` | Size of the button icon |
+| `app:buttonTextBold` | `boolean` | Whether the button label is rendered in bold |
+| `app:blurRadius` | `dimension` | Blur radius of the background blur effect |
+| `app:overlayColor` | `color` | Overlay color tinted on top of the blurred background |
+| `app:buttonIconTint` | `color` | Tint color applied to the button icon |
+| `android:icon` | — | Drawable resource used as the button icon |
+| `android:text` | — | Label text displayed on the button |
+| `android:textSize` | — | Font size of the button label |
+
+## API Reference
+
+| Method | Description |
+|---|---|
+| `setText` | Set the button label text |
+| `setButtonCornerRadius` | Set the corner radius of the button |
+| `setTextSize` | Set the font size of the label |
+| `setTextColor` | Set the color of the label text |
+| `setTextBold` | Set whether the label is bold |
+| `setIcon` / `setIconResource` | Set the button icon from a `Drawable` or resource ID |
+| `setIconSize` | Set the size of the button icon |
+| `setIconPadding` | Set the padding between the icon and the label |
+| `setIconTint` | Set the tint color applied to the icon |

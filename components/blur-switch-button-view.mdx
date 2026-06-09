@@ -1,0 +1,103 @@
+---
+title: "BlurSwitchButtonView: Frosted-Glass Toggle Switch"
+sidebarTitle: "BlurSwitchButtonView"
+description: "BlurSwitchButtonView is an Android toggle switch with a frosted-glass blur effect. Set one base color and the library auto-calculates on and off state colors."
+---
+
+`BlurSwitchButtonView` is an Android toggle switch that renders a real-time frosted-glass blur effect behind the thumb and track. Its key design feature is a single-color API: you supply one base color and the library automatically derives the correct tints for both the **on** and **off** states — no manual color pairing required.
+
+## Usage
+
+<CodeGroup>
+
+```xml XML Layout
+<com.qmdeve.blurview.widget.BlurSwitchButtonView
+    android:layout_width="65dp"
+    android:layout_height="wrap_content"
+    app:baseColor="#0161F2" />
+```
+
+```java Java
+// Create BlurSwitchButtonView instance
+BlurSwitchButtonView blurSwitch = new BlurSwitchButtonView(context);
+
+// Set layout parameters
+FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
+    FrameLayout.LayoutParams.WRAP_CONTENT,
+    FrameLayout.LayoutParams.WRAP_CONTENT
+);
+blurSwitch.setLayoutParams(params);
+
+// Set attributes
+blurSwitch.setBaseColor(0xFF0161F2);
+
+// Add BlurSwitchButtonView to parent layout
+parentLayout.addView(blurSwitch);
+
+blurSwitch.setOnCheckedChangeListener(isChecked -> {
+    // Handle switch state change
+});
+```
+
+```kotlin Kotlin
+// Create BlurSwitchButtonView instance
+val blurSwitch = BlurSwitchButtonView(context)
+
+// Set layout parameters
+val params = FrameLayout.LayoutParams(
+    FrameLayout.LayoutParams.WRAP_CONTENT,
+    FrameLayout.LayoutParams.WRAP_CONTENT
+)
+blurSwitch.layoutParams = params
+
+// Set attributes
+blurSwitch.setBaseColor(0xFF0161F2)
+
+// Add BlurSwitchButtonView to parent layout
+parentLayout.addView(blurSwitch)
+
+blurSwitch.setOnCheckedChangeListener { isChecked ->
+    // Handle switch state change
+}
+```
+
+</CodeGroup>
+
+## Attribute Description
+
+| Attribute Name          | Type      | Default Value | Description                                                                                     |
+|-------------------------|-----------|---------------|-------------------------------------------------------------------------------------------------|
+| `app:baseColor`         | `color`   | `#0161F2`     | Base color; on/off states are auto-calculated from this value                                  |
+| `app:useSolidColorMode` | `boolean` | `false`       | Enable solid (non-blur) color mode                                                              |
+| `app:solidOnColor`      | `color`   | —             | Sets the solid "on" state color (only applied when `useSolidColorMode` is `true`)              |
+| `app:solidOffColor`     | `color`   | —             | Sets the solid "off" state color (only applied when `useSolidColorMode` is `true`)             |
+
+## API Reference
+
+| Method                                       | Description                                              |
+|----------------------------------------------|----------------------------------------------------------|
+| `setBaseColor(int)`                          | Set the base color for the switch                        |
+| `setUseSolidColorMode(boolean)`              | Enable or disable solid (non-blur) color mode            |
+| `isUseSolidColorMode()`                      | Returns whether solid color mode is currently enabled    |
+| `setSolidColors(int onColor, int offColor)`  | Set explicit solid colors for the on and off states      |
+| `getSolidOnColor()`                          | Returns the current solid on-state color                 |
+| `getSolidOffColor()`                         | Returns the current solid off-state color                |
+| `setOnCheckedChangeListener(listener)`       | Register a callback invoked when the checked state changes |
+
+<Warning>
+  You only need to set the base color. `BlurSwitchButtonView` automatically calculates the on and off state colors from the base color value.
+</Warning>
+
+## Listening to State Changes
+
+Use `setOnCheckedChangeListener` to react whenever the user toggles the switch:
+
+```kotlin
+blurSwitch.setOnCheckedChangeListener { isChecked ->
+    if (isChecked) {
+        // Switch is ON
+    } else {
+        // Switch is OFF
+    }
+}
+```

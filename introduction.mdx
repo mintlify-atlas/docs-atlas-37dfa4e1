@@ -1,0 +1,53 @@
+---
+title: "QmBlurView: Android Blur UI Component Library"
+sidebarTitle: "Introduction"
+description: "QmBlurView is a high-performance Android library providing real-time Gaussian blur UI components built on native C++ rendering. Supports API 21+."
+---
+
+QmBlurView is a powerful and flexible Android UI component library that brings real-time Gaussian blur effects to your application's interface. Whether you need a subtle frosted-glass background, a progressive gradient blur transition, or a fully styled navigation bar with live blur — QmBlurView provides ready-to-use components that slot directly into your layouts without any custom rendering code.
+
+At the heart of QmBlurView is a native C++ rendering engine. Instead of relying on Android's software-based blur APIs (which scale poorly and introduce frame drops), QmBlurView processes every blur pass at the native layer, keeping the main thread free and maintaining smooth, responsive performance even on mid-range devices. This architecture makes real-time blur practical for production apps targeting API 21 and above.
+
+## Components
+
+QmBlurView ships seven UI components, each targeting a specific design pattern. Click any card below to jump to its full documentation.
+
+<CardGroup cols={2}>
+  <Card title="BlurView" icon="square" href="/components/blur-view">
+    A general-purpose container that blurs whatever is rendered behind it. Supports radius, overlay colour, and corner radius.
+  </Card>
+  <Card title="ProgressiveBlurView" icon="gradient" href="/components/progressive-blur-view">
+    Applies a directional gradient blur that gradually transitions from sharp to blurred, ideal for hero image overlays.
+  </Card>
+  <Card title="BlurButtonView" icon="hand-pointer" href="/components/blur-button-view">
+    A tappable button with a live blur background baked in, replacing the need for a separate blur layer behind a button.
+  </Card>
+  <Card title="BlurTitlebarView" icon="window" href="/components/blur-titlebar-view">
+    A toolbar / title-bar replacement that blurs the scrolling content underneath as the user scrolls up into it.
+  </Card>
+  <Card title="BlurSwitchButtonView" icon="toggle-on" href="/components/blur-switch-button-view">
+    A toggle switch styled with a blur-glass aesthetic, suitable for settings screens and control panels.
+  </Card>
+  <Card title="BlurFloatingButtonView" icon="circle-plus" href="/components/blur-floating-button-view">
+    A floating action button variant with a real-time blur background, designed to sit above dynamic content.
+  </Card>
+  <Card title="BlurBottomNavigationView" icon="bars" href="/components/blur-bottom-navigation-view">
+    A bottom navigation bar that renders the app content behind it through a live blur, matching modern iOS-style design conventions on Android.
+  </Card>
+</CardGroup>
+
+## Maven Modules
+
+QmBlurView is split into three focused Gradle modules so you only pull in what your project actually uses.
+
+| Module | Artifact | Purpose |
+|---|---|---|
+| **core** | `com.qmdeve.blurview:core` | The required base module. Contains the native C++ renderer and all seven blur UI components. |
+| **navigation** | `com.qmdeve.blurview:navigation` | Optional. Adds integration helpers for Jetpack Navigation and fragment-based navigation flows. |
+| **transform** | `com.qmdeve.blurview:transform` | Optional. Provides `Transformation` implementations for Glide and Picasso so you can apply blur to image-loading pipelines. |
+
+The `core` module is the only required dependency. Add `navigation` or `transform` only when your project uses those features.
+
+<Tip>
+  Ready to add QmBlurView to your project? Head over to the [Getting Started](/getting-started) page for step-by-step installation instructions and your first working blur component.
+</Tip>

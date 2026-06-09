@@ -1,0 +1,77 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "QmBlurView",
+  "projectDescription": "An Android UI component library that delivers real-time Gaussian blur effects via native C++ processing, offering a set of ready-to-use blur widgets for building visually rich applications.",
+  "theme": "luma",
+  "primaryColor": "#2b5cd4",
+  "lightColor": "#a8c0f0",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guide",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "getting-started"
+            ]
+          },
+          {
+            "group": "Components",
+            "pages": [
+              "components/blur-view",
+              "components/progressive-blur-view",
+              "components/blur-button-view",
+              "components/blur-titlebar-view",
+              "components/blur-switch-button-view",
+              "components/blur-floating-button-view",
+              "components/blur-bottom-navigation-view"
+            ]
+          },
+          {
+            "group": "Image Transformations",
+            "pages": [
+              "transformations/glide",
+              "transformations/picasso"
+            ]
+          },
+          {
+            "group": "Resources",
+            "pages": [
+              "changelog"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Real-time Gaussian blur rendered via native C++ for high performance",
+    "BlurView — general-purpose background blur with configurable radius, overlay color, and corner radius",
+    "ProgressiveBlurView — directional gradient blur effect with configurable layers and direction",
+    "BlurButtonView — blurred button with icon and text support",
+    "BlurTitlebarView — app bar with integrated blur background",
+    "BlurSwitchButtonView — toggle switch with frosted-glass styling",
+    "BlurFloatingButtonView — floating action button with blur effect",
+    "BlurBottomNavigationView — bottom navigation bar with real-time blur",
+    "Glide and Picasso image-loading blur transformations",
+    "Modular Maven artifacts: core, navigation, transform",
+    "Supports Android API 21+ with Java 11+"
+  ],
+  "publicApiSurface": [
+    "com.qmdeve.blurview:core:1.2.0",
+    "com.qmdeve.blurview:navigation:1.2.0",
+    "com.qmdeve.blurview:transform:1.2.0",
+    "BlurView — setBlurRadius(float), setOverlayColor(int), setCornerRadius(float), setDownsampleFactor(float)",
+    "ProgressiveBlurView — setBlurRadius(float), setGradientDirection(int), setOverlayColor(int)",
+    "BlurButtonView — setText, setIcon/setIconResource, setBlurRadius, setOverlayColor, setButtonCornerRadius, setIconSize, setIconPadding, setIconTint, setTextBold, setTextColor, setTextSize",
+    "BlurTitlebarView — setTitleText(String), setSubtitleText(String), setShowBack(boolean), setMenuIcon, setMenuText, setCenterTitle(boolean)",
+    "BlurSwitchButtonView — setBaseColor(int), setUseSolidColorMode(boolean), setSolidColors(int,int), setOnCheckedChangeListener",
+    "BlurFloatingButtonView — setIcon, setIconTint, setIconSize, setButtonSize, setOverlayColor, setCornerRadius, setPosition, setOnClickListener, setOnLongPressListener",
+    "BlurBottomNavigationView — bind(Object), setMenu(int), setSelectedTab(int), setSelectedColor(int), setUnselectedColor(int), setIconSize(float), setTextSize(float), setTextBold(boolean)",
+    "com.qmdeve.blurview.transform.glide.BlurTransformation — BlurTransformation(), BlurTransformation(float blurRadius), BlurTransformation(float blurRadius, float roundedCorners)",
+    "com.qmdeve.blurview.transform.picasso.BlurTransformation — BlurTransformation(), BlurTransformation(float blurRadius), BlurTransformation(float blurRadius, float roundedCorners)"
+  ]
+}

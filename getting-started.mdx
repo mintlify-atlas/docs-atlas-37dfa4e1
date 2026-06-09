@@ -1,0 +1,90 @@
+---
+title: "Get Started with QmBlurView for Android"
+sidebarTitle: "Quickstart"
+description: "Install QmBlurView in your Android project, add Gradle dependencies, and render your first real-time Gaussian blur component in under five minutes."
+---
+
+This page walks you through everything you need to go from a blank Android project to a working real-time blur component. You will verify that your project meets the minimum requirements, add the Gradle dependencies, and drop your first `BlurView` into an XML layout — all in under five minutes.
+
+<Steps>
+
+  <Step title="Check project requirements">
+    Before adding QmBlurView, confirm your project is configured to meet the following minimum requirements.
+
+    | Requirement | Minimum |
+    |---|---|
+    | Min SDK | `API 21+` |
+    | Compile SDK | `API 36+` |
+    | Java Version | `Java 11+` |
+
+    In your module-level `build.gradle` (or `build.gradle.kts`), make sure `minSdk`, `compileSdk`, and the `compileOptions` / `kotlinOptions` source compatibility are set accordingly before continuing.
+  </Step>
+
+  <Step title="Add Gradle dependencies">
+    Open your module-level Gradle build file and add the QmBlurView dependencies. The `core` artifact is required; `navigation` and `transform` are optional — include them only if your project needs those features.
+
+    <CodeGroup>
+
+    ```groovy build.gradle
+    dependencies {
+       // Core Library (Required)
+       implementation 'com.qmdeve.blurview:core:1.2.0'
+
+       // Navigation Support (Optional)
+       implementation 'com.qmdeve.blurview:navigation:1.2.0'
+
+       // Image Loading Transformations (Optional - Glide/Picasso)
+       implementation 'com.qmdeve.blurview:transform:1.2.0'
+    }
+    ```
+
+    ```kotlin build.gradle.kts
+    dependencies {
+       // Core Library (Required)
+       implementation("com.qmdeve.blurview:core:1.2.0")
+
+       // Navigation Support (Optional)
+       implementation("com.qmdeve.blurview:navigation:1.2.0")
+
+       // Image Loading Transformations (Optional - Glide/Picasso)
+       implementation("com.qmdeve.blurview:transform:1.2.0")
+    }
+    ```
+
+    </CodeGroup>
+
+    Sync your project with Gradle files after saving.
+  </Step>
+
+  <Step title="Add BlurView to your layout">
+    Declare `BlurView` in your XML layout file. The three attributes below are the most common starting point — `blurRadius` controls the intensity of the blur, `overlayColor` adds a translucent tint over the blurred surface, and `cornerRadius` rounds the component's corners.
+
+    ```xml res/layout/activity_main.xml
+    <com.qmdeve.blurview.widget.BlurView
+        android:id="@+id/blurView"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        app:blurRadius="20dp"
+        app:overlayColor="#80FFFFFF"
+        app:cornerRadius="24dp" />
+    ```
+
+    Place this view anywhere in your layout hierarchy. The native C++ renderer will automatically capture and blur the content drawn behind it at runtime — no additional setup in your `Activity` or `Fragment` is required.
+  </Step>
+
+</Steps>
+
+<Note>
+  The `core` module is the only required dependency and contains the full native rendering engine along with all seven blur UI components. The `navigation` and `transform` modules are entirely optional — add `navigation` only if you need Jetpack Navigation integration, and add `transform` only if you want to apply blur effects inside a Glide or Picasso image-loading pipeline.
+</Note>
+
+## What's next?
+
+<CardGroup cols={2}>
+  <Card title="Explore BlurView" icon="eye" href="/components/blur-view">
+    Dive into the full BlurView documentation: all XML attributes, programmatic API methods, and advanced usage examples.
+  </Card>
+  <Card title="See all components" icon="grid-2" href="/introduction">
+    Browse the complete list of seven blur UI components and find the right one for your design.
+  </Card>
+</CardGroup>

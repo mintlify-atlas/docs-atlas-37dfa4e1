@@ -1,0 +1,68 @@
+---
+title: "BlurFloatingButtonView: Blur Floating Action Button"
+sidebarTitle: "BlurFloatingButtonView"
+description: "BlurFloatingButtonView is a floating action button with real-time blur background for Android. Supports icon, size, position, overlay color, and long-press gestures."
+---
+
+`BlurFloatingButtonView` is a drop-in floating action button (FAB) replacement that renders a real-time Gaussian blur behind the button surface, producing a frosted-glass aesthetic. It is ideal wherever you would reach for a standard `FloatingActionButton` but want the button to feel visually integrated with the content beneath it — dashboards, media players, maps, or any layered UI. All visual properties (icon, size, position, overlay color, corner radius) are configurable entirely in code, making it straightforward to adapt at runtime.
+
+## Usage
+
+<CodeGroup>
+
+```xml XML Layout
+<com.qmdeve.blurview.widget.BlurFloatingButtonView 
+    android:id="@+id/blurFloatingButton"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content" />
+```
+
+```java Java
+// Create BlurFloatingButtonView instance
+BlurFloatingButtonView floatingButtonView = new BlurFloatingButtonView(context);
+
+// Set layout parameters
+FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
+    FrameLayout.LayoutParams.WRAP_CONTENT,
+    FrameLayout.LayoutParams.WRAP_CONTENT
+);
+floatingButtonView.setLayoutParams(params);
+
+// Add BlurFloatingButtonView to parent layout
+parentLayout.addView(floatingButtonView);
+```
+
+```kotlin Kotlin
+// Create BlurFloatingButtonView instance
+val floatingButtonView = BlurFloatingButtonView(context)
+
+// Set layout parameters
+val params = FrameLayout.LayoutParams(
+    FrameLayout.LayoutParams.WRAP_CONTENT,
+    FrameLayout.LayoutParams.WRAP_CONTENT
+)
+floatingButtonView.layoutParams = params
+
+// Add BlurFloatingButtonView to parent layout
+parentLayout.addView(floatingButtonView)
+```
+
+</CodeGroup>
+
+## API Reference
+
+| Method                   | Description                      |
+|--------------------------|----------------------------------|
+| `setOnClickListener`     | Set click listener               |
+| `setOnLongPressListener` | Set long press listener          |
+| `setPosition`            | Set button position              |
+| `setIcon`                | Set button icon                  |
+| `setIconTint`            | Set icon tint                    |
+| `setIconSize`            | Set icon size                    |
+| `setButtonSize`          | Set button size                  |
+| `setOverlayColor`        | Set overlay color                |
+| `setCornerRadius`        | Set button corner radius         |
+
+<Tip>
+  `BlurFloatingButtonView` has no required XML attributes — you can drop it into a layout with just `android:layout_width` and `android:layout_height` and configure everything in code.
+</Tip>

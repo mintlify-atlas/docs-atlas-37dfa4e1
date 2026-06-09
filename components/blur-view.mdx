@@ -1,0 +1,94 @@
+---
+title: "BlurView: Real-Time Background Blur for Android"
+sidebarTitle: "BlurView"
+description: "BlurView renders a real-time Gaussian blur over any background content. Configure blur radius, overlay color, corner radius, and downsample factor via XML or code."
+---
+
+`BlurView` is a drop-in Android view that renders a live Gaussian blur over whatever content sits behind it. Use it anywhere you want a frosted-glass panel — floating cards, bottom sheets, dialog backgrounds, or any overlay that needs to feel visually connected to the content underneath while keeping that content legible.
+
+## Usage
+
+<CodeGroup>
+
+```xml XML Layout
+<com.qmdeve.blurview.widget.BlurView
+    android:id="@+id/blurView"
+    android:layout_width="match_parent"
+    android:layout_height="100dp"
+    app:blurRadius="20dp"
+    app:overlayColor="#80FFFFFF"
+    app:cornerRadius="24dp"/>
+```
+
+```java Java
+// Create BlurView instance
+BlurView blurView = new BlurView(context);
+
+// Set layout parameters
+FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
+    FrameLayout.LayoutParams.MATCH_PARENT,
+    100
+);
+blurView.setLayoutParams(params);
+
+// Set attributes
+blurView.setBlurRadius(20f);
+blurView.setOverlayColor(0x66FFFFFF);
+blurView.setCornerRadius(24f);
+
+// Add BlurView to parent layout
+parentLayout.addView(blurView);
+```
+
+```kotlin Kotlin
+// Create BlurView instance
+val blurView = BlurView(context)
+
+// Set layout parameters
+val params = FrameLayout.LayoutParams(
+    FrameLayout.LayoutParams.MATCH_PARENT,
+    100
+)
+blurView.layoutParams = params
+
+// Set attributes
+blurView.setBlurRadius(20f)
+blurView.setOverlayColor(0x66FFFFFF)
+blurView.setCornerRadius(24f)
+
+// Add BlurView to parent layout
+parentLayout.addView(blurView)
+```
+
+</CodeGroup>
+
+## Attributes
+
+<ParamField path="app:blurRadius" type="dimension" default="10">
+  Blur radius. Higher values produce a stronger, wider blur.
+</ParamField>
+
+<ParamField path="app:overlayColor" type="color" default="#AAFFFFFF">
+  Overlay color tinted on top of the blurred content. Use an alpha channel to control opacity.
+</ParamField>
+
+<ParamField path="app:cornerRadius" type="dimension" default="0">
+  Corner radius of the view. Set to clip the blur surface to rounded corners.
+</ParamField>
+
+<ParamField path="app:setDownsampleFactor" type="float" default="0">
+  Downsample factor applied before blurring. Higher values improve rendering performance at the cost of blur quality.
+</ParamField>
+
+## API Reference
+
+| Method | Description |
+|---|---|
+| `setBlurRadius(float)` | Set the blur radius |
+| `setOverlayColor(int)` | Set the overlay color |
+| `setCornerRadius(float)` | Set the corner radius |
+| `setDownsampleFactor(float)` | Set the downsample factor |
+
+<Tip>
+  On lower-end devices, call `setDownsampleFactor()` with a value greater than `1` to reduce the resolution of the blur input bitmap before processing. Start around `2`–`4` and tune until you reach an acceptable balance between frame rate and visual quality.
+</Tip>

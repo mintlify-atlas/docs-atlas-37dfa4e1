@@ -1,0 +1,101 @@
+---
+title: "BlurTitlebarView: Frosted-Glass App Bar"
+sidebarTitle: "BlurTitlebarView"
+description: "BlurTitlebarView is an Android app bar with a real-time blur background. Configure title, subtitle, back button, menu icon, and centered title layout."
+---
+
+`BlurTitlebarView` is a ready-to-use Android toolbar replacement that renders a real-time Gaussian blur behind its surface. Drop it at the top of any screen to give your app bar a frosted-glass appearance while keeping the content scrolling beneath it fully visible. It supports a primary title, an optional subtitle, a configurable back button, a menu action (icon or text), and a centered-title layout mode — all configurable via XML attributes or the programmatic API.
+
+## Usage
+
+<CodeGroup>
+
+```xml XML Layout
+<com.qmdeve.blurview.widget.BlurTitlebarView
+    android:id="@+id/blurTitlebar1"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:overlayColor="#D1FFFFFF"
+    app:blurRadius="30dp"
+    app:showBack="true"
+    app:menuIcon="?android:attr/actionModeWebSearchDrawable"
+    app:titleText="Title Test"
+    app:subtitleText="Subheading Test"
+    app:centerTitle="false"/>
+```
+
+```java Java
+// Create BlurTitlebarView instance
+BlurTitlebarView blurTitlebarView = new BlurTitlebarView(context);
+
+// Set layout parameters
+FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
+    FrameLayout.LayoutParams.MATCH_PARENT,
+    FrameLayout.LayoutParams.WRAP_CONTENT
+);
+blurTitlebarView.setLayoutParams(params);
+
+// Set attributes
+blurTitlebarView.setTitleText("Title Text");
+blurTitlebarView.setSubtitleText("Subtitle Text");
+//...
+
+// Add BlurTitlebarView to parent layout
+parentLayout.addView(blurTitlebarView);
+```
+
+```kotlin Kotlin
+// Create BlurTitlebarView instance
+val blurTitlebarView = BlurTitlebarView(context)
+
+// Set layout parameters
+val params = FrameLayout.LayoutParams(
+    FrameLayout.LayoutParams.MATCH_PARENT,
+    FrameLayout.LayoutParams.WRAP_CONTENT
+)
+blurTitlebarView.layoutParams = params
+
+// Set attributes
+blurTitlebarView.setTitleText("Title Text")
+blurTitlebarView.setSubtitleText("Subtitle Text")
+//...
+
+// Add BlurTitlebarView to parent layout
+parentLayout.addView(blurTitlebarView)
+```
+
+</CodeGroup>
+
+## Attributes
+
+| Attribute | Type | Description |
+|---|---|---|
+| `app:titleText` | `string` | Primary title text displayed in the bar |
+| `app:subtitleText` | `string` | Secondary subtitle text displayed below the title |
+| `app:titleTextColor` | `color` | Color of the title text |
+| `app:subtitleTextColor` | `color` | Color of the subtitle text |
+| `app:showBack` | `boolean` | Whether to show the back navigation button |
+| `app:backIcon` | `reference` | Drawable resource used as the back button icon |
+| `app:backIconTint` | `color` | Tint color applied to the back button icon |
+| `app:menuText` | `string` | Text label for the menu action |
+| `app:menuTextColor` | `color` | Color of the menu action text |
+| `app:menuIcon` | `reference` | Drawable resource used as the menu action icon |
+| `app:menuIconTint` | `color` | Tint color applied to the menu action icon |
+| `app:centerTitle` | `boolean` | Whether to center the title and subtitle horizontally |
+
+## API Reference
+
+| Method | Description |
+|---|---|
+| `setTitleText(String)` | Set the primary title text |
+| `setSubtitleText(String)` | Set the subtitle text |
+| `setTitleTextColor(int)` | Set the color of the title text |
+| `setSubtitleTextColor(int)` | Set the color of the subtitle text |
+| `setShowBack(boolean)` | Show or hide the back navigation button |
+| `setBackIcon(Drawable)` | Set the back button icon from a `Drawable` |
+| `setBackIconTint(int)` | Set the tint color of the back button icon |
+| `setMenuText(String)` | Set the menu action label text |
+| `setMenuTextColor(int)` | Set the color of the menu action text |
+| `setMenuIcon(Drawable)` | Set the menu action icon from a `Drawable` |
+| `setMenuIconTint(int)` | Set the tint color of the menu action icon |
+| `setCenterTitle(boolean)` | Enable or disable centered title layout |

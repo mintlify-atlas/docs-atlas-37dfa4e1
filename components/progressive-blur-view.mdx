@@ -1,0 +1,93 @@
+---
+title: "ProgressiveBlurView: Directional Gradient Blur"
+sidebarTitle: "ProgressiveBlurView"
+description: "ProgressiveBlurView applies a gradient blur that transitions from clear to fully blurred in a configurable direction. Ideal for image fade-out and depth effects."
+---
+
+`ProgressiveBlurView` applies a Gaussian blur that gradually intensifies across the view in a configurable direction — transitioning smoothly from clear to fully blurred. It is ideal for fading images out at their edges, simulating depth-of-field effects, or adding a cinematic blur vignette to any part of your layout.
+
+## Usage
+
+<CodeGroup>
+
+```xml XML Layout
+<com.qmdeve.blurview.widget.ProgressiveBlurView
+    android:layout_width="match_parent"
+    android:layout_height="150dp"
+    app:blurRadius="20dp"
+    app:progressiveDirection="topToBottom"
+    app:progressiveLayers="5"
+    app:progressiveOverlayColor="#80FFFFFF" />
+```
+
+```java Java
+// Create ProgressiveBlurView instance
+ProgressiveBlurView progressiveBlurView = new ProgressiveBlurView(context);
+
+// Set layout parameters
+FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
+    FrameLayout.LayoutParams.MATCH_PARENT,
+    150
+);
+progressiveBlurView.setLayoutParams(params);
+
+// Set attributes
+progressiveBlurView.setBlurRadius(20f);
+progressiveBlurView.setGradientDirection(ProgressiveBlurView.DIRECTION_TOP_TO_BOTTOM);
+progressiveBlurView.setOverlayColor(0x66FFFFFF);
+
+// Add ProgressiveBlurView to parent layout
+parentLayout.addView(progressiveBlurView);
+```
+
+```kotlin Kotlin
+// Create ProgressiveBlurView instance
+val progressiveBlurView = ProgressiveBlurView(context)
+
+// Set layout parameters
+val params = FrameLayout.LayoutParams(
+    FrameLayout.LayoutParams.MATCH_PARENT,
+    150
+)
+progressiveBlurView.layoutParams = params
+
+// Set attributes
+progressiveBlurView.setBlurRadius(20f)
+progressiveBlurView.setGradientDirection(ProgressiveBlurView.DIRECTION_TOP_TO_BOTTOM)
+progressiveBlurView.setOverlayColor(0x66FFFFFF)
+
+// Add ProgressiveBlurView to parent layout
+parentLayout.addView(progressiveBlurView)
+```
+
+</CodeGroup>
+
+## Attributes
+
+| Attribute | Type | Description |
+|---|---|---|
+| `app:progressiveOverlayColor` | `color` | Overlay color tinted on top of the blurred region |
+| `app:progressiveDirection` | `enum` (`topToBottom`, `bottomToTop`, `leftToRight`, `rightToLeft`) | Direction in which the blur gradient travels |
+| `app:progressiveBlurRadius` | `dimension` | Maximum blur radius at the fully-blurred end of the gradient |
+| `app:progressiveLayers` | `integer` | Number of discrete gradient layers used to approximate the progressive blur — more layers produce a smoother transition |
+
+## API Reference
+
+| Method | Description |
+|---|---|
+| `setBlurRadius(float)` | Set the maximum blur radius |
+| `setGradientDirection(int)` | Set the blur direction using one of the direction constants below |
+| `setOverlayColor(int)` | Set the overlay color |
+
+**Direction constants**
+
+| Constant | Description |
+|---|---|
+| `ProgressiveBlurView.DIRECTION_TOP_TO_BOTTOM` | Blur increases from top to bottom |
+| `ProgressiveBlurView.DIRECTION_BOTTOM_TO_TOP` | Blur increases from bottom to top |
+| `ProgressiveBlurView.DIRECTION_LEFT_TO_RIGHT` | Blur increases from left to right |
+| `ProgressiveBlurView.DIRECTION_RIGHT_TO_LEFT` | Blur increases from right to left |
+
+<Note>
+  `ProgressiveBlurView` is part of the `core` module. Make sure you have added the `core` dependency to your project before using this component.
+</Note>

@@ -1,0 +1,60 @@
+---
+title: "Blur Transformation for Picasso Image Loading"
+sidebarTitle: "Picasso"
+description: "Apply Gaussian blur effects to images loaded with Picasso using QmBlurView's BlurTransformation. Supports custom blur radius and rounded corners."
+---
+
+QmBlurView's `transform` module integrates directly with Picasso to apply real-time Gaussian blur effects to images as they are loaded. By passing a `BlurTransformation` instance into Picasso's `.transform()` call, you can blur any image — remote or local — with full control over blur radius and rounded corners, without any additional post-processing step.
+
+<Warning>
+  Both the QmBlurView transform module and the Picasso library must be present in your dependencies before using `BlurTransformation`.
+
+  ```groovy
+  dependencies {
+      // QmBlurView Transform dependency
+      implementation 'com.qmdeve.blurview:transform:1.2.0'
+
+      // Picasso dependency
+      implementation 'com.squareup.picasso:picasso:2.8'
+  }
+  ```
+</Warning>
+
+## Import
+
+Add the following import statements to your Java class:
+
+```java
+// Picasso main class
+import com.squareup.picasso.Picasso;
+
+// QmBlurView blur transformation class
+import com.qmdeve.blurview.transform.picasso.BlurTransformation;
+```
+
+## Usage Example
+
+Pass a `BlurTransformation` instance via `.transform()` when loading an image with Picasso:
+
+```java
+Picasso.get()
+         .load(R.drawable.image)
+         .fit()
+         .centerCrop()
+         .transform(
+            new BlurTransformation(25f, 50)
+         )
+         .into(imageView);
+```
+
+## Constructor Reference
+
+| Constructor | Description |
+|---|---|
+| `BlurTransformation()` | Default blur radius 25f, rounded corners 0 |
+| `BlurTransformation(float blurRadius)` | Custom blur radius, no rounded corners |
+| `BlurTransformation(float blurRadius, float roundedCorners)` | Custom blur radius and rounded corners |
+
+<Note>
+  The Picasso and Glide `BlurTransformation` classes are in different packages — `com.qmdeve.blurview.transform.picasso` vs `com.qmdeve.blurview.transform.glide` — make sure to import the correct one.
+</Note>
