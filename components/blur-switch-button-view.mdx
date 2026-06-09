@@ -1,7 +1,7 @@
 ---
-title: "BlurSwitchButtonView: Frosted-Glass Toggle Switch"
+title: "BlurSwitchButtonView: Android Frosted-Glass Toggle Switch"
 sidebarTitle: "BlurSwitchButtonView"
-description: "BlurSwitchButtonView is an Android toggle switch with a frosted-glass blur effect. Set one base color and the library auto-calculates on and off state colors."
+description: "BlurSwitchButtonView is an Android frosted-glass toggle switch. Set one base color and the library auto-calculates correct on and off state tints."
 ---
 
 `BlurSwitchButtonView` is an Android toggle switch that renders a real-time frosted-glass blur effect behind the thumb and track. Its key design feature is a single-color API: you supply one base color and the library automatically derives the correct tints for both the **on** and **off** states — no manual color pairing required.
@@ -92,7 +92,19 @@ blurSwitch.setOnCheckedChangeListener { isChecked ->
 
 Use `setOnCheckedChangeListener` to react whenever the user toggles the switch:
 
-```kotlin
+<CodeGroup>
+
+```java Java
+blurSwitch.setOnCheckedChangeListener(isChecked -> {
+    if (isChecked) {
+        // Switch is ON
+    } else {
+        // Switch is OFF
+    }
+});
+```
+
+```kotlin Kotlin
 blurSwitch.setOnCheckedChangeListener { isChecked ->
     if (isChecked) {
         // Switch is ON
@@ -101,3 +113,5 @@ blurSwitch.setOnCheckedChangeListener { isChecked ->
     }
 }
 ```
+
+</CodeGroup>

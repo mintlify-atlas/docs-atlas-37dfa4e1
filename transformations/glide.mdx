@@ -1,7 +1,7 @@
 ---
-title: "Blur Transformation for Glide Image Loading"
+title: "Gaussian Blur Transformation for Glide Image Loading"
 sidebarTitle: "Glide"
-description: "Apply Gaussian blur effects to images loaded with Glide using QmBlurView's BlurTransformation. Supports custom blur radius and rounded corners."
+description: "Apply real-time Gaussian blur to images loaded with Glide using QmBlurView's BlurTransformation. Supports custom blur radius and rounded corners."
 ---
 
 QmBlurView's `transform` module integrates directly with Glide to apply real-time Gaussian blur effects to images as they are loaded. By passing a `BlurTransformation` instance into Glide's `RequestOptions`, you can blur any image — remote or local — with full control over blur radius and rounded corners, without any additional post-processing step.
@@ -34,12 +34,13 @@ import com.qmdeve.blurview.transform.glide.BlurTransformation;
 
 ## Usage Example
 
-Pass a `BlurTransformation` instance via `RequestOptions.transform()` when loading an image with Glide:
+Pass a `BlurTransformation` instance via `RequestOptions.transform()` when loading an image with Glide. You can chain it with other transforms such as `CenterCrop`:
 
 ```java
 Glide.with(this)
     .load(R.drawable.image)
     .apply(new RequestOptions().transform(
+           new CenterCrop(),
            new BlurTransformation(24f, 50)
        ))
     .into(imageView);
